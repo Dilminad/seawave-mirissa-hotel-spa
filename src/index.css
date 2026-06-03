@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap');
+
+/* Theme configuration for Tailwind v4 */
+@theme {
+  /* Colors */
+  --color-sea-900: #071a12;
+  --color-sea-800: #0c261c;
+  --color-sea-700: #123528;
+  --color-sea-600: #1a4a38;
+  --color-sand-100: #f0ead8;
+  --color-sand-200: #e0d5bc;
+  --color-sand-300: #cdbfa0;
+  --color-gold-400: #c9a96e;
+  --color-gold-300: #d4b884;
+  --color-gold-200: #e0c99a;
+  --color-gold-dim: rgba(201, 169, 110, 0.5);
+  
+  /* Font families */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  
+  /* Animations */
+  --animate-heroZoom: heroZoom 12s ease-out forwards;
+  --animate-fadeUp: fadeUp 0.8s forwards;
+  --animate-fadeIn: fadeIn 1s forwards;
+  --animate-scrollPulse: scrollPulse 2s infinite;
+}
+
+/* Custom keyframes */
+@keyframes heroZoom {
+  to { transform: scale(1); }
+}
+
+@keyframes fadeUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(28px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scrollPulse {
+  0% { 
+    opacity: 0.3; 
+    transform: scaleY(0); 
+    transform-origin: top; 
+  }
+  50% { opacity: 1; }
+  100% { 
+    opacity: 0.3; 
+    transform: scaleY(1); 
+    transform-origin: top; 
+  }
+}
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-sea-900);
+    color: var(--color-sand-100);
+    font-family: var(--font-body);
+  }
+}
+
+/* Component styles */
+@layer components {
+  .btn-primary {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-sea-900);
+    background-color: var(--color-gold-400);
+    border: 1px solid var(--color-gold-400);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  
+  .btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-gold-400);
+  }
+  
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(240, 234, 216, 0.6);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.3s;
+  }
+  
+  .btn-ghost:hover {
+    color: var(--color-sand-100);
+  }
+  
+  .section-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold-400);
+    margin-bottom: 0.75rem;
+  }
+  
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--color-sand-100);
+    line-height: 1.1;
+  }
+  
+  .booking-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-sand-100);
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 0.9rem;
+    width: 100%;
+    color-scheme: dark;
+  }
+  
+  .booking-input option {
+    background: var(--color-sea-900);
+  }
+  
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-600 { animation-delay: 0.6s; }
+  .animation-delay-1000 { animation-delay: 1s; }
+  
+  .bg-radial-gradient {
+    background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(26, 122, 94, 0.1) 0%, transparent 70%);
+  }
+}
+
+/* Utility classes for animations */
+.animate-heroZoom {
+  animation: heroZoom 12s ease-out forwards;
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.8s forwards;
+  opacity: 0;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1s forwards;
+  opacity: 0;
+}
+
+.animate-scrollPulse {
+  animation: scrollPulse 2s infinite;
+}
